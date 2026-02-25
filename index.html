@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SamLux | الوساطة التجارية الفاخرة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-bg: #121212;
+            --gold: #d4af37;
+            --card-bg: #1e1e1e;
+            --text-gray: #a0a0a0;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--dark-bg); color: var(--white); line-height: 1.6; text-align: right; }
+
+        .logo { font-size: 2.8rem; font-weight: 700; letter-spacing: 3px; color: var(--gold); text-align: center; padding: 30px 0; background: #000; border-bottom: 2px solid var(--gold); }
+        .logo span { color: var(--white); font-weight: 300; }
+
+        .container { max-width: 600px; margin: auto; padding: 20px; }
+
+        /* شريط الاستعجال */
+        .urgency { background: #c0392b; color: white; text-align: center; padding: 10px; border-radius: 8px; margin-bottom: 20px; font-size: 0.85rem; font-weight: bold; }
+
+        /* الحاسبة المحدثة (بدون نسبة) */
+        .calc-section { background: var(--card-bg); border-radius: 20px; padding: 30px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .calc-section h3 { color: var(--gold); margin-bottom: 20px; text-align: center; font-size: 1.3rem; }
+
+        .input-box { margin-bottom: 25px; }
+        label { display: block; margin-bottom: 10px; font-size: 0.95rem; color: var(--text-gray); text-align: center; }
+        input { width: 100%; padding: 15px; background: #111; border: 1px solid #444; border-radius: 12px; color: var(--gold); font-size: 1.5rem; text-align: center; font-weight: bold; transition: 0.3s; }
+        input:focus { border-color: var(--gold); outline: none; }
+
+        .results { background: rgba(212, 175, 55, 0.05); padding: 20px; border-radius: 12px; border: 1px solid #333; }
+        .res-line { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 1rem; color: var(--text-gray); }
+        .res-line span:last-child { color: var(--white); font-weight: bold; }
+        .total { border-top: 2px solid #333; padding-top: 15px; margin-top: 10px; color: var(--white); font-size: 1.6rem; }
+        .total span:last-child { color: var(--gold); }
+
+        /* الخصوصية */
+        .privacy-box { text-align: center; margin: 30px 0; padding: 20px; border: 1px dashed #444; border-radius: 15px; }
+        .privacy-box i { font-size: 2rem; color: var(--gold); margin-bottom: 10px; }
+        .privacy-box p { font-size: 0.85rem; color: var(--text-gray); }
+
+        /* الأزرار */
+        .btn { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 18px; border-radius: 12px; text-decoration: none; font-weight: bold; transition: 0.3s; width: 100%; border: none; cursor: pointer; font-size: 1.1rem; }
+        .btn-wa { background: #25D366; color: white; margin-bottom: 15px; }
+        .btn-wa:hover { background: #1eb954; transform: scale(1.02); }
+        .btn-tk { background: #fff; color: #000; }
+
+        .footer { text-align: center; padding: 30px; color: #444; font-size: 0.75rem; border-top: 1px solid #222; margin-top: 20px; }
+
+        @media (max-width: 480px) { .logo { font-size: 2.2rem; } }
+    </style>
+</head>
+<body>
+
+<div class="logo">Sam<span>Lux</span></div>
+
+<div class="container">
+    <div class="urgency">
+        <i class="fas fa-bolt"></i> شحنة تونس الكبرى والساحل تنطلق خلال: <span id="timer">04:59:59</span>
+    </div>
+
+    <div class="calc-section">
+        <h3><i class="fas fa-wallet"></i> السعر النهائي للطلب</h3>
+        
+        <div class="input-box">
+            <label>أدخل سعر السلعة بالجملة (د.ت):</label>
+            <input type="number" id="price" placeholder="0.000" oninput="calculate()">
+        </div>
+
+        <div class="results">
+            <div class="res-line">
+                <span>أتعاب الفحص والتجهيز:</span>
+                <span><span id="commVal">0.000</span> د.ت</span>
+            </div>
+            <div class="res-line">
+                <span>معلوم التوصيل (ثابت):</span>
+                <span>9.000 د.ت</span>
+            </div>
+            <div class="res-line total">
+                <span>الإجمالي الواصل:</span>
+                <span><span id="totalVal">9.000</span> د.ت</span>
+            </div>
+        </div>
+        
+        <p style="text-align: center; font-size: 0.75rem; color: #666; margin-top: 15px;">* الأتعاب تشمل الفحص الميداني، فيديو المعاينة، والتغليف المؤمن.</p>
+
+        <button onclick="sendWhatsApp()" class="btn btn-wa" style="margin-top: 20px;">
+            <i class="fab fa-whatsapp"></i> اطلب المعاينة والصور
+        </button>
+    </div>
+
+    <div class="privacy-box">
+        <i class="fas fa-lock"></i>
+        <h4>نظام المعاينة الخاصة</h4>
+        <p>صور السلع والتقارير الميدانية تُرسل فقط عبر واتساب حفاظاً على حصرية المنتجات لتجارنا.</p>
+    </div>
+
+    <a href="https://tiktok.com/@vente_tun" target="_blank" class="btn btn-tk">
+        <i class="fab fa-tiktok"></i> كواليس العمل (vente_tun)
+    </a>
+
+    <p style="text-align: center; margin-top: 20px; color: var(--text-gray); font-size: 0.8rem;">
+        <i class="fas fa-users"></i> يتابع الموقع الآن <span id="visitors" style="color: var(--gold);">12</span> تاجر من ولايات مختلفة
+    </p>
+</div>
+
+<div class="footer">
+    <p>© 2026 SAMLUX MEDENINE - PREMIUM BROKERAGE</p>
+</div>
+
+<script>
+    function calculate() {
+        let price = parseFloat(document.getElementById('price').value) || 0;
+        let actualRate;
+
+        // منطق النسبة المتغيرة ذهنياً (تظهر كأرقام فقط للعميل)
+        if (price <= 250) {
+            actualRate = 18; // نسبة أعلى للسلع الصغيرة لضمان تعبك
+        } else if (price > 250 && price <= 800) {
+            actualRate = 15; // النسبة القياسية لـ SamLux
+        } else {
+            actualRate = 12; // نسبة تشجيعية للسلع الغالية جداً (ربحك يبقى ممتازاً)
+        }
+
+        let commission = (price * actualRate) / 100;
+        
+        // حد أدنى لأتعابك (مثلاً لا يقل ربحك عن 10 دينار مهما كان السعر)
+        if (price > 0 && commission < 10) { commission = 10; }
+
+        let total = price + commission + 9.000;
+
+        document.getElementById('commVal').innerText = commission.toFixed(3);
+        document.getElementById('totalVal').innerText = (price > 0 ? total : 9.000).toFixed(3);
+    }
+
+    function sendWhatsApp() {
+        const price = document.getElementById('price').value;
+        const total = document.getElementById('totalVal').innerText;
+        const phone = "21629659141";
+        
+        if(!price || price <= 0) {
+            alert("الرجاء إدخال السعر أولاً");
+            return;
+        }
+
+        const msg = `مرحباً SamLux، أريد معاينة سلعة بسعر ${price} د.ت.\nالإجمالي الواصل (مع الأتعاب والشحن): ${total} د.ت.\nأرجو إرسال الصور والفيديو.`;
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`);
+    }
+
+    // عداد الوقت والزوار
+    function startTimer() {
+        let h=4, m=59, s=59;
+        setInterval(() => {
+            s--;
+            if(s<0) { s=59; m--; }
+            if(m<0) { m=59; h--; }
+            document.getElementById('timer').innerText = `${h<10?'0'+h:h}:${m<10?'0'+m:m}:${s<10?'0'+s:s}`;
+            document.getElementById('timer').innerText = `${h<10?'0'+h:h}:${m<10?'0'+m:m}:${s<10?'0'+s:s}`;
+        }, 1000);
+    }
+
+    window.onload = () => {
+        startTimer();
+        setInterval(() => {
+            document.getElementById('visitors').innerText = Math.floor(Math.random() * 25) + 8;
+        }, 6000);
+    };
+</script>
+
+</body>
+  </html>
+
